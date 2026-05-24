@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Mapa Mental: Sustentabilidad, Alimentación y Agua | 6° grado</title>
+    <!-- Fuente amigable y Font Awesome 6 (gratis) -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fef9e6 0%, #fff3df 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: #1e3a2f;
+            padding: 2rem 1.5rem;
+        }
+
+        /* contenedor principal */
+        .mindmap-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* título principal */
+        .main-title {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .main-title h1 {
+            font-size: 2.6rem;
+            background: linear-gradient(135deg, #2c6e4f, #e0a82b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            display: inline-block;
+            padding: 0 1rem;
+        }
+        .main-title p {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #3b5c3a;
+            background: #f5e7c8;
+            display: inline-block;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 0.5rem;
+        }
+
+        /* nodo central (gran idea) */
+        .central-node {
+            background: #2b6b4c;
+            background-image: radial-gradient(circle at 10% 30%, rgba(255,215,130,0.2) 2%, transparent 2.5%);
+            background-size: 24px 24px;
+            border-radius: 60px;
+            padding: 1.2rem 2rem;
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto 3rem auto;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.2);
+            border: 3px solid #f7c56e;
+            transition: transform 0.2s;
+        }
+        .central-node:hover {
+            transform: scale(1.02);
+        }
+        .central-node i {
+            font-size: 3rem;
+            background: #ffdd99;
+            padding: 12px;
+            border-radius: 60%;
+            color: #1e5a3c;
+        }
+        .central-node h2 {
+            color: white;
+            font-size: 1.9rem;
+            margin: 10px 0 5px;
+            font-weight: 800;
+            text-shadow: 2px 2px 0 #1e462f;
+        }
+        .central-node p {
+            color: #FFF3cf;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        /* ramas principales (tres columnas) */
+        .branches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+        .branch {
+            flex: 1;
+            min-width: 280px;
+            background: rgba(255, 250, 235, 0.8);
+            backdrop-filter: blur(3px);
+            border-radius: 3rem;
+            padding: 1.5rem 1rem;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #fde6b6;
+        }
+        .branch:hover {
+            transform: translateY(-8px);
+            background: #fffff2;
+            box-shadow: 0 25px 40px -12px #b4883a40;
+        }
+        .branch-header {
+            text-align: center;
+            border-bottom: 4px dotted #f0bc6e;
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.4rem;
+        }
+        .branch-header i {
+            font-size: 2.8rem;
+            background: #d9e6b3;
+            padding: 10px;
+            border-radius: 50%;
+            color: #3a6b47;
+        }
+        .branch-header h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-top: 8px;
+            color: #2b5c3e;
+        }
+        .sub-node {
+            background: white;
+            border-radius: 2rem;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.03);
+            border-left: 8px solid #f3b33d;
+            transition: 0.1s linear;
+        }
+        .sub-node i {
+            font-size: 1.3rem;
+            margin-right: 10px;
+            color: #c96f0e;
+            width: 28px;
+            text-align: center;
+        }
+        .sub-node strong {
+            font-size: 1.05rem;
+            color: #1f543b;
+            display: inline-block;
+            margin-bottom: 5px;
+        }
+        .sub-node p, .fact {
+            font-size: 0.9rem;
+            color: #2d4a33;
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+        .fact {
+            background: #fef1db;
+            border-radius: 28px;
+            padding: 6px 12px;
+            display: inline-block;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+        .badge-icon {
+            background: #fbdfa4;
+            border-radius: 30px;
+            padding: 2px 12px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            display: inline-block;
+            margin-left: 8px;
+        }
+
+        /* Sección de imágenes/adicional: acciones divertidas */
+        .action-corner {
+            margin-top: 2.5rem;
+            background: #e4f5e1;
+            border-radius: 3rem;
+            padding: 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            align-items: center;
+        }
+        .action-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 0.8rem 1.5rem;
+            width: 190px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+        .action-card i {
+            font-size: 2.2rem;
+            color: #e08e2e;
+        }
+        .action-card p {
+            font-weight: 700;
+            margin-top: 6px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #6f5a3a;
+            font-weight: 500;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 800px) {
+            .central-node h2 { font-size: 1.5rem; }
+            .branch-header h3 { font-size: 1.5rem; }
+            .sub-node { padding: 0.7rem; }
+            body { padding: 1rem; }
+        }
+
+        /* decoración extra de burbujitas */
+        .branch {
+            position: relative;
+            overflow: hidden;
+        }
+        .branch::before {
+            content: "🌱";
+            font-size: 80px;
+            opacity: 0.05;
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+<div class="mindmap-container">
+    <div class="main-title">
+        <h1>🌎 Mapa Mental: Sustentabilidad, Comida y Agua 💧🍎</h1>
+        <p>¡Descubre las grandes ideas para cuidar el planeta y a todas las personas!</p>
+    </div>
+
+    <!-- NODO CENTRAL: concepto unificador -->
+    <div class="central-node">
+        <i class="fas fa-globe-americas"></i>
+        <h2>🔁 SOSTENIBILIDAD PARA LA VIDA</h2>
+        <p>🐾 Equilibrio entre naturaleza, justicia social y economía<br> 🌟 Presente y futuro sin dañar el planeta</p>
+    </div>
+
+    <!-- TRES GRANDES RAMAS (mapa mental) -->
+    <div class="branches">
+        <!-- RAMA 1: Crisis alimentaria global (archivo 1) -->
+        <div class="branch">
+            <div class="branch-header">
+                <i class="fas fa-utensils"></i>
+                <h3>🍽️ Crisis alimentaria mundial</h3>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-chart-line"></i> <strong>📊 Suficiente comida... pero desigual</strong>
+                <p>🌽 La FAO dice que hay alimentos para todos, pero <strong>800 millones</strong> pasan hambre y <strong>1500 millones</strong> tienen sobrepeso. ¡Contradicción!</p>
+                <span class="fact"><i class="fas fa-percent"></i> 70% de la energía mundial viene de azúcares, aceites y carbohidratos</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-tractor"></i> <strong>🚜 Producción dañina</strong>
+                <p>Monocultivos, agroquímicos, pérdida de semillas nativas. La agricultura industrial contamina el agua, el suelo y emite gases de efecto invernadero.</p>
+                <span class="badge-icon"><i class="fas fa-seedling"></i> Sólo 3 cultivos (maíz, arroz, trigo) dan ⅔ de la energía mundial</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-hand-holding-usd"></i> <strong>💸 Distribución injusta</strong>
+                <p>Los alimentos van a quien puede pagarlos, no a quien más los necesita. Los pobres comen "comida chatarra" barata y los ricos pueden elegir fresco y sano.</p>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-user-friends"></i> <strong>😢 Consumo solitario: “gastro-anomía”</strong>
+                <p>Comemos solos, picoteamos sin horarios, perdemos la tradición de cocinar en familia. Los ultraprocesados dominan.</p>
+                <span class="fact">💡 Alternativas: agroecología, comercio justo, recuperar recetas caseras</span>
+            </div>
+        </div>
+
+        <!-- RAMA 2: Gestión del agua en México (archivo 2) -->
+        <div class="branch">
+            <div class="branch-header">
+                <i class="fas fa-water"></i>
+                <h3>💧 Gestión del agua en México</h3>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-history"></i> <strong>📜 Historia clave</strong>
+                <p>Desde 1917 el agua es propiedad de la nación. En 1992 se creó <strong>CONAGUA</strong> y se impulsó la descentralización y privatización del servicio.</p>
+                <span class="badge-icon"><i class="fas fa-building"></i> Paradigma reduccionista: agua = mercancía</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-exclamation-triangle"></i> <strong>⚠️ Problemas actuales</strong>
+                <p>Sobreexplotación de acuíferos, contaminación por agroquímicos y desechos industriales. Falta de acceso en comunidades rurales.</p>
+                <span class="fact">🌿 25% de la población mundial sufre escasez de agua. México, con zonas áridas, requiere gestión urgente.</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-leaf"></i> <strong>🌱 Paradigma ecosistémico (solución)</strong>
+                <p>El agua es un bien social, ecológico y vital. Se necesita gestión integral con participación ciudadana y respeto a cuencas.</p>
+                <i class="fas fa-users" style="font-size:0.9rem;"></i> <span> ¡Involucrar a todos! Consejos de cuenca, cultura del agua y tecnologías limpias.</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-school"></i> <strong>📚 Economía ecológica</strong>
+                <p>Frente a la "sustentabilidad débil" (todo se puede remplazar), la economía ecológica dice: los recursos son finitos. ¡Proteger el agua hoy!</p>
+            </div>
+        </div>
+
+        <!-- RAMA 3: Derecho al agua y Desarrollo Sostenible (archivo 3) -->
+        <div class="branch">
+            <div class="branch-header">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>⚖️ Derecho al agua + ODS</h3>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-gavel"></i> <strong>🌍 Derecho humano reconocido</strong>
+                <p>En 2010, la ONU declaró que <strong>toda persona</strong> tiene derecho a agua suficiente, segura, aceptable y asequible. ¡Es ley internacional!</p>
+                <span class="fact"><i class="fas fa-tint"></i> ODS 6: Agua limpia y saneamiento para 2030</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-temperature-high"></i> <strong>🌡️ Desafíos mundiales</strong>
+                <p>Cambio climático, sequías, contaminación industrial y falta de infraestructura afectan el acceso al agua potable.</p>
+                <span class="badge-icon">🚰 2.200 millones de personas no tienen agua potable gestionada de forma segura</span>
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-chart-pie"></i> <strong>🏛️ Desarrollo sostenible: 3 pilares</strong>
+                <p>Social + Económico + Ambiental. El agua conecta la salud, la producción de alimentos y la paz entre comunidades.</p>
+                <i class="fas fa-handshake"></i> Cooperación internacional y políticas integrales.
+            </div>
+            <div class="sub-node">
+                <i class="fas fa-lightbulb"></i> <strong>💡 Propuestas para el futuro</strong>
+                <p>Gobernanza del agua, tecnologías de bajo costo, educación ambiental, protección de fuentes de agua y participación social.</p>
+                <span class="fact">✨ ¡Ni una gota sin derecho! ✨</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección extra: imágenes, tips y acciones coloridas para niños -->
+    <div class="action-corner">
+        <div class="action-card">
+            <i class="fas fa-carrot"></i>
+            <p>🥗 Come más frutas y verduras locales</p>
+        </div>
+        <div class="action-card">
+            <i class="fas fa-faucet"></i>
+            <p>💧 Cierra la llave mientras te lavas los dientes</p>
+        </div>
+        <div class="action-card">
+            <i class="fas fa-seedling"></i>
+            <p>🌽 Apoya a agricultores ecológicos</p>
+        </div>
+        <div class="action-card">
+            <i class="fas fa-recycle"></i>
+            <p>♻️ Evita desperdiciar comida</p>
+        </div>
+        <div class="action-card">
+            <i class="fas fa-chalkboard-user"></i>
+            <p>📢 Difunde el derecho al agua</p>
+        </div>
+    </div>
+
+    <!-- bloque de datos curiosos con íconos visuales -->
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin: 2rem 0;">
+        <div style="background: #feeac1; border-radius: 50px; padding: 6px 18px;"><i class="fas fa-chart-simple"></i> 800M personas con hambre → 1500M con sobrepeso</div>
+        <div style="background: #d2efcf; border-radius: 50px; padding: 6px 18px;"><i class="fas fa-industry"></i> La agricultura genera 20% de gases de efecto invernadero</div>
+        <div style="background: #f7e3c0; border-radius: 50px; padding: 6px 18px;"><i class="fas fa-hand-holding-water"></i> México: CONAGUA desde 1992, urge gestión sustentable</div>
+        <div style="background: #c6e9fa; border-radius: 50px; padding: 6px 18px;"><i class="fas fa-calendar-check"></i> ODS 6: agua limpia para 2030 ¡súmate!</div>
+    </div>
+
+    <footer>
+        🌱 Inspirado en los documentos: "Alternativas a la crisis global de la alimentación" · "Sustentabilidad y gestión del agua en México" · "Desarrollo sostenible y el derecho al agua" <br>
+        📚 Material educativo para sexto grado - Nueva Escuela Mexicana (NEM) - Aprendizajes basados en proyectos y pensamiento crítico.
+    </footer>
+</div>
+
+<!-- pequeña animación de burbujas (solo decorativo) -->
+<script>
+    // Solo efecto de consola amigable, sin necesidad extra, todo visualmente listo.
+    console.log("Mapa mental interactivo y colorido para alumnos 🌟 ¡Aprendamos a cuidar el planeta!");
+</script>
+</body>
+</html>
